@@ -1,0 +1,42 @@
+Section 2.1 — Selected dataset
+
+Project: Forecast a Sri Lankan household's electricity usage for the next
+calendar month using its recent monthly usage.
+
+Source: LIRNEasia's Residential Electricity Consumption Dataset for Sri Lanka
+(RECON-SL), with consumption records from Lanka Electricity Company (LECO).
+The project uses the monthly consumption CSV linked from LIRNEasia's dataset
+overview.
+
+Dataset overview:
+https://lirneasia.github.io/d3-visualizations/lacuna.html
+
+Publisher record and CC BY 4.0 license:
+https://zenodo.org/records/15023048
+
+Exact CSV download:
+https://lirneasia.github.io/d3-visualizations/resources/lacuna_dataset/consumption/non_smart_meter_data.csv
+
+Local raw copy: data/raw/non_smart_meter_data.csv
+SHA-256: 3453dcf06b584582392b002a2f583fc3bca7d388d2bbaec8b825dcc264992906
+
+Published forecasting dataset (Section 2.2):
+https://www.kaggle.com/datasets/husniahmed/sl-monthly-household-electricity-forecasting
+
+Columns
+- household_ID: De-identified source key used to link a household's months.
+- month: Month-end date in YYYY-MM-DD format.
+- consumption: Total electricity consumption recorded for the month, in
+  billing units. The publisher's GitHub README labels the unit "KW," while
+  describing the value as total monthly energy consumption.
+
+Checks on the exact CSV
+- 101,575 rows and 4,063 unique households.
+- 25 consecutive months, October 2022 through October 2024 inclusive.
+- 100,985 nonnegative numeric consumption values, including 57 values with
+  thousands separators, and 590 blank consumption values.
+- No duplicate household-month records.
+
+The coverage and counts above come from the exact downloaded file.
+The source represents the participating LECO households. Forecast evaluation
+should hold out later months and use past readings from the same household.

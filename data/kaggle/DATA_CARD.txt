@@ -1,0 +1,40 @@
+Sri Lanka Monthly Household Electricity Forecasting
+
+Overview
+This dataset contains 88,518 examples for predicting a household's electricity
+consumption one month ahead. Each row pairs three consecutive months of
+historical usage with the following month's recorded usage for the same
+household. The underlying file covers 4,063 Sri Lankan households served by
+Lanka Electricity Company (LECO) from October 2022 through October 2024.
+The prediction targets span January 2023 through October 2024.
+
+Columns
+- target_month: Calendar month of the prediction target (YYYY-MM). Use this
+  column to split the data chronologically.
+- usage_lag_1: Household electricity use one month before the target month.
+- usage_lag_2: Household electricity use two months before the target month.
+- usage_lag_3: Household electricity use three months before the target month.
+- target_usage: Recorded household electricity use in the target month.
+
+Usage columns retain the original monthly billing units.
+
+Preparation
+Parsed numeric readings, including values formatted with thousands separators.
+Matched the inputs and target by household and calendar month. Excluded
+examples with any missing reading in the four-month window. The published
+table omits source household identifiers.
+
+Limitations
+The underlying data covers participating LECO households and 25 calendar
+months. Rows may come from the same household and may share overlapping
+months. Evaluate forecasts on later target months held out from training.
+
+Source and license
+Adapted from LIRNEasia and Lanka Electricity Company's Residential Electricity
+Consumption Dataset for Sri Lanka (RECON-SL). Credit the original dataset
+creators when reusing this derived dataset. Licensed CC BY 4.0.
+
+Source record and creator list: https://zenodo.org/records/15023048
+Source overview: https://lirneasia.github.io/d3-visualizations/lacuna.html
+Original CSV: https://lirneasia.github.io/d3-visualizations/resources/lacuna_dataset/consumption/non_smart_meter_data.csv
+License: https://creativecommons.org/licenses/by/4.0/

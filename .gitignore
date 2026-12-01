@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+node_modules/
+.next/
+.netlify/
+*.tsbuildinfo
+.env
+.env.*
+/Assessment_Guidelines.pdf
+/data/raw/non_smart_meter_data.csv

@@ -1,0 +1,179 @@
+{
+  "dataset_sha256": "cbaac05621f5e2e38c4cc31cf5ceebe391a34cc3a5f78f0b7ee5ef49ccd2157d",
+  "features": [
+    "usage_lag_1",
+    "usage_lag_2",
+    "usage_lag_3"
+  ],
+  "target": "target_usage",
+  "prediction_floor": 0,
+  "baseline": "Predict the most recent month's recorded usage (usage_lag_1).",
+  "test_protocol": "Evaluate one month ahead with the preceding three actual readings. No test targets are used for model fitting or tuning.",
+  "model_rationale": "Boosted decision trees can learn nonlinear relationships between the three past usage readings and the following month's usage.",
+  "splits": {
+    "training": {
+      "start_month": "2023-01",
+      "end_month": "2024-04",
+      "rows": 64392
+    },
+    "validation": {
+      "start_month": "2024-05",
+      "end_month": "2024-07",
+      "rows": 12070
+    },
+    "refit": {
+      "start_month": "2023-01",
+      "end_month": "2024-07",
+      "rows": 76462
+    },
+    "test": {
+      "start_month": "2024-08",
+      "end_month": "2024-10",
+      "rows": 12056
+    }
+  },
+  "tuning": {
+    "objective": "MAE",
+    "selection_metric": "validation MAE",
+    "max_trees": 500,
+    "early_stopping_rounds": 40,
+    "random_seed": 42,
+    "validation_baseline_mae": 20.593123446561723,
+    "selected": {
+      "parameters": {
+        "depth": 6,
+        "learning_rate": 0.1,
+        "l2_leaf_reg": 10
+      },
+      "trees": 265,
+      "validation_mae": 20.242329150853735
+    },
+    "trials": [
+      {
+        "parameters": {
+          "depth": 6,
+          "learning_rate": 0.1,
+          "l2_leaf_reg": 10
+        },
+        "trees": 265,
+        "validation_mae": 20.242329150853735
+      },
+      {
+        "parameters": {
+          "depth": 6,
+          "learning_rate": 0.1,
+          "l2_leaf_reg": 3
+        },
+        "trees": 274,
+        "validation_mae": 20.27924043466398
+      },
+      {
+        "parameters": {
+          "depth": 6,
+          "learning_rate": 0.05,
+          "l2_leaf_reg": 3
+        },
+        "trees": 300,
+        "validation_mae": 20.303600110756772
+      },
+      {
+        "parameters": {
+          "depth": 4,
+          "learning_rate": 0.1,
+          "l2_leaf_reg": 3
+        },
+        "trees": 158,
+        "validation_mae": 20.305280122638802
+      },
+      {
+        "parameters": {
+          "depth": 4,
+          "learning_rate": 0.1,
+          "l2_leaf_reg": 10
+        },
+        "trees": 160,
+        "validation_mae": 20.30560292527992
+      },
+      {
+        "parameters": {
+          "depth": 6,
+          "learning_rate": 0.05,
+          "l2_leaf_reg": 10
+        },
+        "trees": 413,
+        "validation_mae": 20.315970644370495
+      },
+      {
+        "parameters": {
+          "depth": 4,
+          "learning_rate": 0.05,
+          "l2_leaf_reg": 3
+        },
+        "trees": 321,
+        "validation_mae": 20.325058119021175
+      },
+      {
+        "parameters": {
+          "depth": 4,
+          "learning_rate": 0.05,
+          "l2_leaf_reg": 10
+        },
+        "trees": 311,
+        "validation_mae": 20.328608565434287
+      }
+    ]
+  },
+  "test_metrics": {
+    "baseline": {
+      "mae": 18.209024552090245,
+      "rmse": 49.28182465716425,
+      "r2": 0.8618029379594594
+    },
+    "catboost": {
+      "mae": 17.93712437615916,
+      "rmse": 47.379293232090404,
+      "r2": 0.8722672071789582
+    }
+  },
+  "test_metrics_by_month": {
+    "2024-08": {
+      "rows": 4022,
+      "baseline": {
+        "mae": 17.838388861263052,
+        "rmse": 37.216196086097334,
+        "r2": 0.9152571200970062
+      },
+      "catboost": {
+        "mae": 17.72359922982535,
+        "rmse": 39.17162676899521,
+        "r2": 0.9061179699126675
+      }
+    },
+    "2024-09": {
+      "rows": 4019,
+      "baseline": {
+        "mae": 18.03956208011943,
+        "rmse": 52.81652883179903,
+        "r2": 0.8518264467632796
+      },
+      "catboost": {
+        "mae": 17.903172270299887,
+        "rmse": 56.38021562338529,
+        "r2": 0.8311564598004115
+      }
+    },
+    "2024-10": {
+      "rows": 4015,
+      "baseline": {
+        "mae": 18.749937733499376,
+        "rmse": 55.79358194096556,
+        "r2": 0.8226259120067354
+      },
+      "catboost": {
+        "mae": 18.185007726595778,
+        "rmse": 44.961709313110475,
+        "r2": 0.8848119796335833
+      }
+    }
+  }
+}
