@@ -1,0 +1,12 @@
+*
+!backend/
+backend/*
+!backend/main.py
+!backend/requirements.txt
+!models/
+models/*
+!models/electricity_catboost.cbm
+!models/evaluation.json
+!scripts/
+scripts/*
+!scripts/train_electricity_model.py

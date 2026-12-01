@@ -4,6 +4,7 @@ __pycache__/
 node_modules/
 .next/
 .netlify/
+.railway/
 *.tsbuildinfo
 .env
 .env.*

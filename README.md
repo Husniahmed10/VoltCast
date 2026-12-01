@@ -28,9 +28,9 @@ The Next.js server forwards forecast requests to FastAPI. Set `FASTAPI_URL` in t
 
 ## Deployment
 
-Render runs FastAPI and loads the saved CatBoost model on startup. The root `render.yaml` defines the free web service and its `/api/health` check.
+Railway runs FastAPI and loads the saved CatBoost model on startup. The root `Dockerfile` packages the API and model. `railway.toml` configures the `/api/health` check and enables sleeping when idle.
 
-Netlify builds the Next.js dashboard from `frontend` using the root `netlify.toml`. Set `FASTAPI_URL` to the public Render HTTPS origin in the Netlify production environment with the Functions scope. The dashboard waits for the model during a cold start.
+Netlify builds the Next.js dashboard from `frontend` using the root `netlify.toml`. Set `FASTAPI_URL` to the public Railway HTTPS origin in the Netlify production environment with the Functions scope. The dashboard waits for the model during a cold start.
 
 ## Training and evaluation
 
