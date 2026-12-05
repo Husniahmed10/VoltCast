@@ -41,3 +41,15 @@ Open `train_electricity_model.ipynb` with the project Python kernel or run `pyth
 To rebuild the prepared CSV from scratch, download the [original monthly CSV](https://lirneasia.github.io/d3-visualizations/resources/lacuna_dataset/consumption/non_smart_meter_data.csv) to `data/raw/non_smart_meter_data.csv` and run `python scripts/prepare_electricity_dataset.py`.
 
 The evaluation compares CatBoost with the most recent reading on 12,056 forecasts from August through October 2024. CatBoost achieved an MAE of 17.94 electricity units, versus 18.21 for the baseline. The dataset describes participating LECO households and the forecast is a point estimate.
+
+## View training runs in MLflow
+
+Run the training notebook through its MLflow section to log the eight tuning trials and the final test evaluation. The selected run includes the CatBoost model, evaluation JSON, and global and local SHAP charts.
+
+Start the local tracking UI from the project root.
+
+```powershell
+& .\.venv\Scripts\mlflow.exe server --backend-store-uri 'sqlite:///.mlflow/voltcast.db' --host 127.0.0.1 --port 5000 --workers 1
+```
+
+Open [MLflow on localhost](http://127.0.0.1:5000) and select the **VoltCast electricity forecasting** experiment.

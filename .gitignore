@@ -1,6 +1,7 @@
 .venv/
 __pycache__/
 .ipynb_checkpoints/
+.mlflow/
 node_modules/
 .next/
 .netlify/
